@@ -23,12 +23,12 @@ Evilside = pygame.image.load("Evilside.PNG"). convert()
 Evilside = pygame.transform.scale(Evilside, (WIDTH, HEIGHT))
 
 backgrounds = [Goodside, Evilside]
-SWITCH_INTERVALS = 9000 
+SWITCH_INTERVALS = 7000 
 
 
 #Buttons size and shape
-start_btn = pygame.Rect(WIDTH // 2 - 100, 280, 200, 50)
-quit_btn = pygame.Rect(WIDTH // 2 - 100, 360, 200, 50)
+start_btn = pygame.Rect(WIDTH // 2 - 80, 350, 200, 50)
+quit_btn = pygame.Rect(WIDTH // 2 - 80, 430, 200, 50)
 
 def draw_button(rect, text, mouse_pos):
     #color change when hover
@@ -56,7 +56,7 @@ def main():
         now = pygame.time.get_ticks()
         if now - last_switch >= SWITCH_INTERVALS:
             current_bg = (current_bg + 1) % len(backgrounds)
-            last_swicth = now
+            last_switch = now
 
         screen.blit(backgrounds[current_bg], (0, 0))
 
