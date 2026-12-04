@@ -52,7 +52,15 @@ def draw_title(current_bg):
         title_color = PINK if current_bg == 0 else DARK_RED
         outline_color = BLACK if current_bg == 0 else (45, 45, 45)
         outline_thickness = 3
-        center_pos = (WIDTH // 2, 130)
+
+        #title glitch 
+        if current_bg:
+            center_pos = (
+                WIDTH // 2 + random.randint(-15, 15),
+                130 + random.randint(-6, 6),
+            )
+        else:
+            center_pos = (WIDTH // 2, 130)
         
         outline_surf = title_font.render(title_text, True, outline_color)
         title_surf = title_font.render(title_text, True, title_color)
