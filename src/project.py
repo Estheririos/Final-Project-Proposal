@@ -15,6 +15,7 @@ clock = pygame.time.Clock()
 title_font = pygame.font.SysFont("arial", 54, bold=True)
 btn_font = pygame.font.SysFont("arial", 32)
 WHITE, RED, PINK = (255, 255, 255), (255, 0, 0), (255, 182, 193)
+BLACK, DARK_RED = (20, 20, 20), (150, 0, 0)
 
 #bg
 Goodside = pygame.image.load("Goodside.PNG").convert()
@@ -23,22 +24,35 @@ Evilside = pygame.image.load("Evilside.PNG"). convert()
 Evilside = pygame.transform.scale(Evilside, (WIDTH, HEIGHT))
 
 backgrounds = [Goodside, Evilside]
-SWITCH_INTERVALS = 7000 
+SWITCH_INTERVALS = 6000 
 
 
 #Buttons size and shape
 start_btn = pygame.Rect(WIDTH // 2 - 80, 350, 200, 50)
 quit_btn = pygame.Rect(WIDTH // 2 - 80, 430, 200, 50)
 
-def draw_button(rect, text, mouse_pos):
-    #color change when hover
-    color = WHITE if rect.collidepoint(mouse_pos) else PINK
+def draw_button(rect, text, mouse_pos, current_bg):
+    if current_bg == 0:
+        base_color = PINK
+        hover_color = WHITE
+        text_color = RED
+    else:
+        base_color = DARK_RED
+        hover_color = WHITE
+    
+    color = hover_color if rect.collidepoint(mouse_pos) else base_color
     pygame.draw.rect(screen, color, rect, border_radius=8)
 
     text_surf = btn_font.render(text, True, PINK if color == RED else RED)
-    
     text_rect = text_surf.get_rect(center = rect.center)
     screen.blit(text_surf, text_rect)
+
+def draw_title(current_bg):
+        title_font = pygame.font.SysFont(["comicsansms"], 60, bold=True)
+        title_color = PINK if current_bg == 0 else DARK_RED
+        title_surf = title_font.render("Loving You", True, title_color)
+        title_rect = title_surf.get_rect(center=(WIDTH // 2, 130))
+        screen.blit(title_surf, title_rect)
 
 def main():
 
@@ -73,8 +87,10 @@ def main():
                 slice_rect = pygame.Rect(0, slice_y, bg_w, slice_h)
                 screen.blit(bg, (offset_x, slice_y), area=slice_rect)
 
-        draw_button(start_btn, "Start", mouse_pos)
-        draw_button(quit_btn, "Quit", mouse_pos)
+
+        draw_title(current_bg)
+        draw_button(start_btn, "Start", mouse_pos, current_bg)
+        draw_button(quit_btn, "Quit", mouse_pos, current_bg)
         
         pygame.display.flip()
         clock.tick(60)
