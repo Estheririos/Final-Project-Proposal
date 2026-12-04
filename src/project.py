@@ -48,10 +48,22 @@ def draw_button(rect, text, mouse_pos, current_bg):
     screen.blit(text_surf, text_rect)
 
 def draw_title(current_bg):
-        title_font = pygame.font.SysFont(["comicsansms"], 60, bold=True)
+        title_text = "Loving You"
         title_color = PINK if current_bg == 0 else DARK_RED
-        title_surf = title_font.render("Loving You", True, title_color)
-        title_rect = title_surf.get_rect(center=(WIDTH // 2, 130))
+        outline_color = BLACK if current_bg == 0 else (45, 45, 45)
+        outline_thickness = 3
+        center_pos = (WIDTH // 2, 130)
+        
+        outline_surf = title_font.render(title_text, True, outline_color)
+        title_surf = title_font.render(title_text, True, title_color)
+
+        for dx in range(-outline_thickness, outline_thickness + 1):
+            for dy in range(-outline_thickness, outline_thickness + 1):
+                if dx != 0 or dy != 0:
+                    outline_rect = outline_surf.get_rect(center=(center_pos[0] + dx, center_pos[1] + dy))
+                    screen.blit(outline_surf, outline_rect)
+
+        title_rect = title_surf.get_rect(center=center_pos)
         screen.blit(title_surf, title_rect)
 
 def main():
