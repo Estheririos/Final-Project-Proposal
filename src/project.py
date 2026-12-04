@@ -24,7 +24,7 @@ Evilside = pygame.image.load("Evilside.PNG"). convert()
 Evilside = pygame.transform.scale(Evilside, (WIDTH, HEIGHT))
 
 backgrounds = [Goodside, Evilside]
-SWITCH_INTERVALS = 6000 
+SWITCH_INTERVALS = [7000, 2000] 
 
 
 #Buttons size and shape
@@ -74,6 +74,7 @@ def draw_title(current_bg):
         title_rect = title_surf.get_rect(center=center_pos)
         screen.blit(title_surf, title_rect)
 
+
 def main():
 
     current_bg = 0 
@@ -89,8 +90,15 @@ def main():
                 pygame.quit()
                 sys.exit()
 
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                    if start_btn.collidepoint(event.pos):
+                        print("Starting!")
+                    elif quit_btn.collidepoint(event.pos):
+                        pygame.quit()
+                        sys.exit()
+
         now = pygame.time.get_ticks()
-        if now - last_switch >= SWITCH_INTERVALS:
+        if now - last_switch >= SWITCH_INTERVALS[current_bg]:
             current_bg = (current_bg + 1) % len(backgrounds)
             last_switch = now
             glitch_end_time = now + GLITCH_DURATION
