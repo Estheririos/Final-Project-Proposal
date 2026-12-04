@@ -1,5 +1,6 @@
 import pygame
 import sys
+import random
 
 pygame.init()
 
@@ -18,7 +19,6 @@ WHITE, RED, PINK = (255, 255, 255), (255, 0, 0), (255, 182, 193)
 #bg
 Goodside = pygame.image.load("Goodside.PNG").convert()
 Goodside = pygame.transform.scale(Goodside, (WIDTH, HEIGHT))
-
 Evilside = pygame.image.load("Evilside.PNG"). convert()
 Evilside = pygame.transform.scale(Evilside, (WIDTH, HEIGHT))
 
@@ -44,6 +44,8 @@ def main():
 
     current_bg = 0 
     last_switch = pygame.time.get_ticks()
+    glitch_end_time = 0
+    GLITCH_DURATION = 250
     
     while True:
         mouse_pos = pygame.mouse.get_pos()
@@ -57,8 +59,19 @@ def main():
         if now - last_switch >= SWITCH_INTERVALS:
             current_bg = (current_bg + 1) % len(backgrounds)
             last_switch = now
+            glitch_end_time = now + GLITCH_DURATION
 
+        bg = backgrounds[current_bg]
         screen.blit(backgrounds[current_bg], (0, 0))
+
+        if now < glitch_end_time:
+            bg_w, bg_h = bg.get_size()
+            for _ in range(12):
+                slice_y = random.randint(0, bg_h - 30)
+                slice_h = random.randint(5, 30)
+                offset_x = random.randint(-35, 35)
+                slice_rect = pygame.Rect(0, slice_y, bg_w, slice_h)
+                screen.blit(bg, (offset_x, slice_y), area=slice_rect)
 
         draw_button(start_btn, "Start", mouse_pos)
         draw_button(quit_btn, "Quit", mouse_pos)
